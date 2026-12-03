@@ -20,7 +20,7 @@ public class Search
         )
         {
             var tags = await context
-                .Tags.FromSqlInterpolated($"SELECT * FROM Tags WHERE TagId LIKE {"%" + message.Term + "%"}")
+                .Tags.FromSqlRaw("SELECT * FROM Tags WHERE TagId LIKE '%" + message.Term + "%'")
                 .AsNoTracking()
                 .ToListAsync(cancellationToken);
             return new TagsEnvelope
