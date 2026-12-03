@@ -11,4 +11,8 @@ public class TagsController(IMediator mediator) : Controller
     [HttpGet]
     public ValueTask<TagsEnvelope> Get(CancellationToken cancellationToken) =>
         mediator.Send(new List.Query(), cancellationToken);
+
+    [HttpGet("search")]
+    public ValueTask<TagsEnvelope> Search([FromQuery] string term, CancellationToken cancellationToken) =>
+        mediator.Send(new Search.Query(term), cancellationToken);
 }
