@@ -31,6 +31,11 @@ public class ProfileReader(
 
         var profile = mapper.PersonToProfile(person);
 
+        profile.WrittenArticlesCount = await context.Articles.CountAsync(
+            x => x.Author != null && x.Author.PersonId == person.PersonId,
+            cancellationToken
+        );
+
         if (currentPersonId != null)
         {
             var currentPerson = await context
