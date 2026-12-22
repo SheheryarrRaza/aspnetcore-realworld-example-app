@@ -21,6 +21,12 @@ public class Article
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Body { get; set; }
 
+    [NotMapped]
+    public int WordCount =>
+        string.IsNullOrWhiteSpace(Body)
+            ? 0
+            : Body.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Length;
+
     public Person? Author { get; init; }
 
     public List<Comment> Comments { get; init; } = new();
