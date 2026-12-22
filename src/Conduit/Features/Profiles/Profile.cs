@@ -12,4 +12,7 @@ public class Profile
 
     [JsonPropertyName("following")]
     public bool IsFollowed { get; set; }
+
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public int? WrittenArticlesCount { get; set; }
 }

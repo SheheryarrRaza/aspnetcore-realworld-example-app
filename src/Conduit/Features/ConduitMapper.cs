@@ -27,5 +27,6 @@ public partial class ConduitMapper
     [MapperIgnoreSource(nameof(Person.Salt))]
     [MapperIgnoreSource(nameof(Person.IsFollowedByCurrentUser))]
     [MapperIgnoreTarget(nameof(Profile.IsFollowed))]
+    [MapperIgnoreTarget(nameof(Profile.WrittenArticlesCount))]
     public partial Profile PersonToProfile(Person person);
 }
